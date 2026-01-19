@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pro Color Picker</title>
+  <script type="module" crossorigin src="/src/popup/popup.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/popup.css">
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <h1>Color Picker</h1>
+    </header>
+
+    <main>
+      <div class="color-preview-container">
+        <div id="color-preview" class="color-preview"></div>
+        <div class="button-group">
+          <button id="pick-btn" class="pick-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z" />
+              <path d="m5 2 5 5" />
+              <path d="M2 13h15" />
+              <path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z" />
+            </svg>
+            Pick Color
+          </button>
+          <div class="manual-pick-wrapper">
+            <input type="color" id="manual-color-input" class="manual-color-input" value="#ffffff">
+            <button id="manual-btn" class="pick-btn manual-btn" aria-label="Choose custom color">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v8" />
+                <path d="M8 12h8" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="values-container">
+        <div class="value-row">
+          <span class="label">HEX</span>
+          <div class="value-box">
+            <input type="text" id="hex-value" readonly value="#FFFFFF" />
+            <button class="copy-btn" data-target="hex-value" title="Copy HEX">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="value-row">
+          <span class="label">RGB</span>
+          <div class="value-box">
+            <input type="text" id="rgb-value" readonly value="rgb(255, 255, 255)" />
+            <button class="copy-btn" data-target="rgb-value" title="Copy RGB">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="value-row">
+          <span class="label">HSL</span>
+          <div class="value-box">
+            <input type="text" id="hsl-value" readonly value="hsl(0, 0%, 100%)" />
+            <button class="copy-btn" data-target="hsl-value" title="Copy HSL">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-section">
+        <h2>Recent Colors</h2>
+        <div id="color-history" class="color-history-grid">
+          <!-- History items will be injected here -->
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast hidden">Copied!</div>
+</body>
+
+</html>
